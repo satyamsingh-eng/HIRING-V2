@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C3aLabs · AI Marketing Lead — Hiring Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f7;--surface:#fff;--border:#e5e5ea;
+  --text:#1c1c1e;--subtext:#636366;
+  --green:#30d158;--orange:#ff9f0a;--red:#ff3b30;--purple:#bf5af2;--blue:#0071e3;
+  --t1:#30d158;--t2:#ff9f0a;--t3:#ff3b30;--ti:#bf5af2;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HEADER */
+.report-header{background:#1c1c1e;color:#fff;padding:32px 40px 28px}
+.report-title{font-size:26px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px}
+.report-meta{font-size:13px;color:#aeaeb2;margin-bottom:20px}
+.stats-row{display:flex;gap:12px;flex-wrap:wrap}
+.stat-pill{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.sp-total{background:#3a3a3c;color:#fff}
+.sp-t1{background:#30d15822;color:#30d158;border:1px solid #30d15844}
+.sp-t2{background:#ff9f0a22;color:#ff9f0a;border:1px solid #ff9f0a44}
+.sp-t3{background:#ff3b3022;color:#ff3b30;border:1px solid #ff3b3044}
+.sp-int{background:#bf5af222;color:#bf5af2;border:1px solid #bf5af244}
+.sp-rej{background:#3a3a3c;color:#aeaeb2}
+
+/* FILTER BAR */
+.filter-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 40px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.filter-btn{padding:6px 16px;border-radius:16px;border:1px solid var(--border);background:transparent;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;color:var(--text)}
+.filter-btn:hover{background:var(--bg)}
+.filter-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* MAIN CONTENT */
+.main{padding:24px 40px;max-width:1200px;margin:0 auto}
+
+/* TIER SECTION */
+.tier-section{margin-bottom:32px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.section-title{font-size:17px;font-weight:700;letter-spacing:-0.2px}
+.section-badge{font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px}
+
+/* CANDIDATE CARD */
+.candidate-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:box-shadow .15s}
+.candidate-card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card-main{display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;padding:16px 20px}
+
+/* SCORE RING */
+.score-ring{position:relative;width:64px;height:64px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .track{fill:none;stroke:#e5e5ea;stroke-width:4}
+.score-ring .fill{fill:none;stroke-width:4;stroke-linecap:round}
+.score-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;line-height:1}
+.score-num{font-size:15px;font-weight:700}
+.score-denom{font-size:9px;color:var(--subtext)}
+.reject-x{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#636366;flex-shrink:0}
+
+/* CARD INFO */
+.card-info{min-width:0}
+.card-name-row{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+.card-name{font-size:15px;font-weight:600}
+.card-exp{font-size:12px;color:var(--subtext);margin-bottom:6px}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{padding:2px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:11px;font-weight:500;color:var(--subtext)}
+.tag-reject{background:#ff3b3011;border-color:#ff3b3033;color:var(--red)}
+
+/* CARD ACTIONS */
+.card-actions{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0}
+.next-step-pill{padding:4px 12px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.next-step-pill.interview{background:#30d15820;color:#15803d;border:1px solid #30d15840}
+.next-step-pill.hold{background:#ff9f0a20;color:#b45309;border:1px solid #ff9f0a40}
+.next-step-pill.reject{background:#ff3b3020;color:#b91c1c;border:1px solid #ff3b3040}
+.next-step-pill.intern{background:#bf5af220;color:#7c3aed;border:1px solid #bf5af240}
+.resume-btn{font-size:12px;color:var(--blue);font-weight:500;white-space:nowrap}
+.expand-btn{font-size:11px;color:var(--subtext);background:none;border:1px solid var(--border);padding:3px 10px;border-radius:6px;cursor:pointer}
+.expand-btn:hover{background:var(--bg)}
+
+/* VALIDATION BADGE */
+.validate-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;letter-spacing:.3px}
+.v-real{background:#30d15820;color:#15803d;border:1px solid #30d15840}
+.v-maybe{background:#ff9f0a20;color:#b45309;border:1px solid #ff9f0a40}
+.v-sus{background:#ff3b3020;color:#b91c1c;border:1px solid #ff3b3040}
+
+/* EXPANDER */
+.card-expander{border-top:1px solid var(--border);padding:16px 20px;background:#fafafa}
+.expand-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.expand-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--subtext);margin-bottom:5px}
+.expand-text{font-size:13px;color:var(--text);line-height:1.5}
+.expand-note{font-style:italic;color:var(--blue)}
+
+/* REJECT CARD */
+.reject-card{opacity:.75}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .report-header,.filter-bar,.main{padding-left:16px;padding-right:16px}
+  .card-main{grid-template-columns:56px 1fr;}
+  .card-actions{grid-column:1/-1;flex-direction:row;justify-content:flex-start;flex-wrap:wrap}
+  .expand-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="report-header">
+  <div class="report-title">C3aLabs · AI Marketing Lead — Hiring Intelligence Report</div>
+  <div class="report-meta">KaraX.ai · Remote India · 44 candidates evaluated · Generated by AI Hiring System</div>
+  <div class="stats-row">
+    <span class="stat-pill sp-total">44 Evaluated</span>
+    <span class="stat-pill sp-t1">9 Interview</span>
+    <span class="stat-pill sp-t2">12 Hold</span>
+    <span class="stat-pill sp-t3">12 Weak</span>
+    <span class="stat-pill sp-int">2 Intern</span>
+    <span class="stat-pill sp-rej">9 Reject</span>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterAll(this)">All</button>
+  <button class="filter-btn" onclick="filterSection('1',this)">Tier 1 — Interview</button>
+  <button class="filter-btn" onclick="filterSection('2',this)">Tier 2 — Hold</button>
+  <button class="filter-btn" onclick="filterSection('3',this)">Tier 3 — Weak</button>
+  <button class="filter-btn" onclick="filterSection('intern',this)">Internship</button>
+  <button class="filter-btn" onclick="filterSection('reject',this)">Rejected</button>
+</div>
+
+<div class="main">
+
+
+<div class="tier-section" data-section="1">
+  <div class="section-header">
+    <span class="section-title">Tier 1 · Interview Now</span>
+    <span class="section-badge" style="background:#30d15822;color:#30d158;border:1px solid #30d15844">9 candidates</span>
+  </div>
+  
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="20.4"/></svg><div class="score-center"><div class="score-num">88</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Abhishek Sharma</span>
+        <span class="validate-badge v-maybe">POSSIBLY EXAGGERATED</span>
+      </div>
+      <div class="card-exp">4 yrs · Growth Automation + AI Builder</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">GoHighLevel</span><span class="tag">Claude API</span><span class="tag">Google Ads</span><span class="tag">Meta Ads</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1fmqBroYuz8lmH369iBSZc0SlWQdl3sJ8/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Built an $80K MRR business and automated a 90-person org using n8n + GoHighLevel + Claude API. Proven paid ads execution across Google and Meta. Most complete candidate in the pool — he has built, shipped, and scaled.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Need to verify the $80K MRR claim. Confirm commitment to full-time role vs continuing own ventures.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Priority #1. Call first. If he is serious about joining, lock him in fast.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="25.4"/></svg><div class="score-center"><div class="score-num">85</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Devashish Raghav</span>
+        <span class="validate-badge v-real">VERIFIED REAL</span>
+      </div>
+      <div class="card-exp">3 yrs · AI Product + Growth Marketing</div>
+      <div class="card-tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">GenAI</span><span class="tag">LLM Ops</span><span class="tag">Paid Ads</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1jc229Hoqbcpgx9clrN5Crd4i8UdYKP6R/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">IIM Lucknow + strong ML/AI technical depth (XGBoost, GenAI chatbot, Python). Rare combination of quantitative rigor and marketing execution. Understands both the product and the funnel.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Paid ads experience is present but not the dominant focus of his resume. Confirm depth on Google/Meta campaign management.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Priority #2. Strong culture fit for a data-driven AI-first team. Ask about his ML work and how he applied it to growth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="30.5"/></svg><div class="score-center"><div class="score-num">82</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Akshay Menpara</span>
+        <span class="validate-badge v-maybe">POSSIBLY EXAGGERATED</span>
+      </div>
+      <div class="card-exp">3 yrs · AI Automation + Growth Engineering</div>
+      <div class="card-tags"><span class="tag">OpenClaw multi-agent</span><span class="tag">n8n</span><span class="tag">Claude Code</span><span class="tag">20K+ leads</span><span class="tag">70M+ views</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1Ps2-nXOGlTGNuUVlacizvVPNWfZ8nT7w/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Built OpenClaw multi-agent system, real n8n pipelines, and has verifiable growth outcomes: 20K+ leads generated, 70M+ views. Builder who ships. Performance ads experience present.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">OpenClaw claim needs validation. Cross-check the lead and view numbers against actual projects.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Priority #3. Builder mindset is exactly what KaraX needs. Probe the multi-agent architecture in depth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="33.9"/></svg><div class="score-center"><div class="score-num">80</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Sourabh Tiwari</span>
+        <span class="validate-badge v-maybe">POSSIBLY EXAGGERATED</span>
+      </div>
+      <div class="card-exp">4 yrs · LLM Automation + Growth Systems</div>
+      <div class="card-tags"><span class="tag">LLM Workflows</span><span class="tag">Clay</span><span class="tag">Apollo</span><span class="tag">n8n</span><span class="tag">Performance Marketing</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1yw-T5mJnXDmHT99Mcpct-vZLr0D-uqZ9/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">LLM workflow automation using Clay + Apollo + n8n. Claims 1M+ users reached via systems he built. Solid systems thinking. Paid ads experience alongside automation.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Crypto/Web3 background in several roles. B2C app growth for a productivity tool like KaraX is a different context. Verify he is genuinely interested in this space.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Strong hire if the B2C pivot checks out. Ask specifically about consumer funnel work vs B2B lead gen.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="35.6"/></svg><div class="score-center"><div class="score-num">79</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Bhagyesh Behere</span>
+        <span class="validate-badge v-real">VERIFIED REAL</span>
+      </div>
+      <div class="card-exp">3 yrs · Full-Stack AI Marketer</div>
+      <div class="card-tags"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">n8n</span><span class="tag">FastAPI</span><span class="tag">Multi-agent AI</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1_rESl-MEWpob90_uyZrcbg0rT8YmgDoq/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Technical depth is real: Python, TypeScript, SQL, FastAPI, n8n, multi-agent AI systems. 186% organic growth is a strong metric. Rare combination of coding ability and marketing execution.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Heavier on technical builds than paid ads. Confirm he can run Google/Meta campaigns at meaningful spend, not just set them up.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Strong T1 candidate. His coding ability alone sets him apart from 80% of the pool.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="37.3"/></svg><div class="score-center"><div class="score-num">78</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Jagdish Tiwari</span>
+        
+      </div>
+      <div class="card-exp">3 yrs · AI Growth Engineer</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">Programmatic SEO</span><span class="tag">GEO</span><span class="tag">WhatsApp Automation</span><span class="tag">4x ROI</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/158yWlVLh8tqD7AFwy5XxHxW0jt6IBMg/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Built 1000+ programmatic SEO pages, GEO/AEO strategies, WhatsApp automation pipelines. 4x ROI is a strong signal. n8n automation work is hands-on, not theoretical.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Skews toward SEO/content automation. Paid ads depth needs probing. Confirm he has run actual ad spend, not just organic channels.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Excellent for organic + automation side. If paid ads check out, he moves to top 5.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="39.0"/></svg><div class="score-center"><div class="score-num">77</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Mayank Semwal</span>
+        
+      </div>
+      <div class="card-exp">3 yrs · AI Automation + Frontend</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">Zapier</span><span class="tag">OpenAI API</span><span class="tag">Claude</span><span class="tag">Frontend Dev</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1LCKe8IAUz7A_ORTQ5AMynZbDPb6QrrGu/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Real client AI deployments using n8n + Zapier + OpenAI API + Claude. Frontend development background adds product-building capability. Execution-focused profile.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Paid ads experience is thinner than other T1 candidates. Needs to demonstrate real ad spend management.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Good all-rounder. Best fit if the role leans heavily into automation pipelines and AI tooling.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="40.7"/></svg><div class="score-center"><div class="score-num">76</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Priyanshu Setia</span>
+        
+      </div>
+      <div class="card-exp">3 yrs · AI Creative + Growth</div>
+      <div class="card-tags"><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Python</span><span class="tag">AI Voice Bot</span><span class="tag">Paid Ads</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1osfb5AxcL-HHJOp7V47EK8BTccP04aBR/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Built LangChain + RAG systems, AI voice bots, and Higgsfield/Runway/ElevenLabs creative pipelines. Has paid ads experience alongside AI content creation. Multi-modal AI builder.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Profile is broad. Need to probe which area he excels in most: AI build engineering or growth marketing.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Strong candidate if KaraX needs AI creative + distribution. Ask to walk through one end-to-end AI campaign he ran.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="1" data-decision="interview">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#30d158" stroke-dasharray="169.6" stroke-dashoffset="42.4"/></svg><div class="score-center"><div class="score-num">75</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Arpit Jain</span>
+        
+      </div>
+      <div class="card-exp">3 yrs · Indie Hacker + AI Builder</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">Claude Code</span><span class="tag">Python</span><span class="tag">3 SaaS Products</span><span class="tag">2900% Traffic</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill interview">INTERVIEW</span>
+      <a href="https://drive.google.com/file/d/1B2-vSglG8t9JHy9QkAAlBw9SIlFQObUw/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Built 3 SaaS products (1 sold to a US client), drove 2900% traffic growth. n8n + Claude Code + Python. Self-starter with verifiable indie hacker credentials.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Indie hacker experience may mean he prefers autonomy over team execution. Paid ads experience needs verification.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Excellent for a scrappy, build-fast culture. Ask about his SaaS sale — it tells you a lot about his operator mindset.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="tier-section" data-section="2">
+  <div class="section-header">
+    <span class="section-title">Tier 2 · Hold — Review After T1</span>
+    <span class="section-badge" style="background:#ff9f0a22;color:#ff9f0a;border:1px solid #ff9f0a44">12 candidates</span>
+  </div>
+  
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="44.1"/></svg><div class="score-center"><div class="score-num">74</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Shivam Kumar</span>
+        
+      </div>
+      <div class="card-exp">3 yrs · AI-First Growth Marketer</div>
+      <div class="card-tags"><span class="tag">Clay</span><span class="tag">Zapier</span><span class="tag">Claude</span><span class="tag">AEO/GEO</span><span class="tag">Pipeline Automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1h-V_ratC5kl3EwKCir1_Dw1vhDjl3U5u/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">35% pipeline from automation. AEO/GEO work is forward-thinking. Clay + Zapier + Claude usage is real and applied.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Missing deep coding ability. Python is not on the resume. Cannot build — can only configure.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Good operator candidate. Hold pending T1 outcomes. Strong if you need someone who can run workflows without writing code.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="47.5"/></svg><div class="score-center"><div class="score-num">72</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Kartik Chauhan</span>
+        
+      </div>
+      <div class="card-exp">3 yrs · Automation + API Integrations</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">Make</span><span class="tag">Python</span><span class="tag">API Pipelines</span><span class="tag">Reporting Automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/13h-71vPLIrJ9GB2LVz0vZFr8h3DxQPkd/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">n8n, Make, Python, API pipeline integrations. Built keyword-to-content automation pipeline. Solid technical execution.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Thin on growth marketing track record. No strong revenue or growth metrics. More engineer than marketer.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. Good technical candidate but needs to prove marketing outcomes, not just automation builds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="50.9"/></svg><div class="score-center"><div class="score-num">70</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Prashant Tiwari</span>
+        
+      </div>
+      <div class="card-exp">4 yrs · EdTech Growth + AI Products</div>
+      <div class="card-tags"><span class="tag">B.Tech CSE</span><span class="tag">AI Counselling Product</span><span class="tag">Zapier+Claude</span><span class="tag">EdTech Scale</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1774_yGGCxdRQV2eNws3PtNjFKI-GvvwO/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">40 Cr in 3 months at an EdTech. Built AI counselling product. B.Tech CSE background. Zapier + Claude usage in real product context.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Paid ads depth is thin. EdTech B2C is different from productivity SaaS B2C. Role-fit needs verification.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Interesting profile. If he can demonstrate paid ads competency, worth a call.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="54.3"/></svg><div class="score-center"><div class="score-num">68</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Mehran Mohideen Khan</span>
+        
+      </div>
+      <div class="card-exp">5 yrs · AI Search + B2B Marketing</div>
+      <div class="card-tags"><span class="tag">AirOps</span><span class="tag">Claude AI Agents</span><span class="tag">AI Search</span><span class="tag">ThoughtSpot</span><span class="tag">B2B SaaS</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1-XNXadIM37BLosrqI0D8SyLk1oOECq58/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">200% AI search growth at ThoughtSpot. AirOps + Claude agent work is legitimate. Forward-thinking on GEO/AEO channels.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Entirely B2B enterprise background. No B2C consumer growth experience. ThoughtSpot is a very different market from KaraX.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. The AI agent work is real, but the B2C pivot is a question mark.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="59.4"/></svg><div class="score-center"><div class="score-num">65</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Mashkoor Ali</span>
+        
+      </div>
+      <div class="card-exp">5 yrs · Performance Marketing at Scale</div>
+      <div class="card-tags"><span class="tag">$80-110K/mo Ad Spend</span><span class="tag">7.8x ROAS</span><span class="tag">ChatGPT</span><span class="tag">Python+SQL</span><span class="tag">CAC -35%</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1Ec8vFlNyRerrqDohiIzCyyquWR3K6gk5/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Strong paid ads performance: $80-110K monthly spend, 7.8x ROAS, 35% CAC reduction. Python + SQL listed. ChatGPT usage in workflow.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Python/SQL depth is unclear — may be surface-level. No actual AI agent building. ChatGPT usage is likely basic prompt work.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Best pure performance marketer in the pool. If the role prioritizes ad scale over AI builds, he is worth a call.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="62.8"/></svg><div class="score-center"><div class="score-num">63</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Ritesh Rajurkar</span>
+        
+      </div>
+      <div class="card-exp">4 yrs · PM + Data Science + AI</div>
+      <div class="card-tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">IIITB Data Science PG</span><span class="tag">Stanford ML Cert</span><span class="tag">AI Workflows</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1gnEH062EexkJvwC2cbuL-vaR5tI_3do0/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">PM background with IIITB Data Science PG and Stanford ML cert. SQL + Python skills are verifiable. AI workflow thinking is present.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Product Manager, not a marketer. Marketing execution is unproven. Certs without deployment history raise questions.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. Could work if the team needs someone to bridge product and marketing. Not a pure growth candidate.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="66.1"/></svg><div class="score-center"><div class="score-num">61</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Spandan Pal</span>
+        
+      </div>
+      <div class="card-exp">4 yrs · B2B SaaS Product Marketing</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">Zapier</span><span class="tag">Make</span><span class="tag">Product Hunt #1</span><span class="tag">38% Email Open Rate</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1zqkavpAlQwwZ2Ypuz0HbWLkysLwAWtFz/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">n8n + Zapier + Make in real SaaS context. Product Hunt #1 launch. 38% email open rate is strong. Automation-first mindset.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Entirely B2B SaaS focused. No B2C consumer growth proof. KaraX is a B2C productivity tool — different playbook.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. Good automation skills but wrong market experience for KaraX.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="67.8"/></svg><div class="score-center"><div class="score-num">60</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Shikha Singh</span>
+        
+      </div>
+      <div class="card-exp">4 yrs · AI/ML Certified + Growth</div>
+      <div class="card-tags"><span class="tag">PGP AI/ML UT Austin</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">DigiPivot</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1ItagvKxEO3-yscFGVGMQv92ncnoEd837/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">PGP AI/ML from UT Austin. Strong Python/R/SQL. DigiPivot project is exceptionally well-executed. Clear AI-first mindset with credentials to back it.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Limited paid ads execution. AI/ML skills may be more analytical than engineering. No automation builds cited.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. If she can demonstrate paid ads execution, she moves up. Strong foundational candidate.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="71.2"/></svg><div class="score-center"><div class="score-num">58</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Himanshu Bengani</span>
+        
+      </div>
+      <div class="card-exp">14 yrs · Senior Digital Growth</div>
+      <div class="card-tags"><span class="tag">142% MoM Revenue</span><span class="tag">430% eCommerce Growth</span><span class="tag">AI Optimization</span><span class="tag">Automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1ZPorTDA5Qec7cZc3_Eud7yyM5Isn6zDn/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">14 years of experience with strong growth metrics: 142% MoM revenue, 430% eCommerce growth. Automation and AI optimization claimed.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">AI claims are vague — no specific tools or builds cited. Seniority may mean he expects a team to execute. Likely overqualified and overpriced.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold, low priority. The AI depth is not proven. Senior candidates at this level often need significant management support.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="72.9"/></svg><div class="score-center"><div class="score-num">57</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Vishal Kumar</span>
+        
+      </div>
+      <div class="card-exp">6 yrs · CMO at AI Platform (Muze AI)</div>
+      <div class="card-tags"><span class="tag">B.Tech ECE</span><span class="tag">Muze AI CMO</span><span class="tag">AI Creative Systems</span><span class="tag">Performance Marketing</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1s3gEL_-y-73JIkNIpSGjfs1dZz1vh3GA/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">CMO experience at an AI platform (Muze AI). B.Tech ECE background. Has worked with AI creative systems and performance marketing.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">CMO role breadth is unclear. AI platform experience does not guarantee hands-on builder skills. Need to verify execution depth.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. Interesting if the role needs leadership, but this role requires hands-on execution, not a CMO.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="74.6"/></svg><div class="score-center"><div class="score-num">56</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Varssha D B</span>
+        
+      </div>
+      <div class="card-exp">4 yrs · Content + AI Tool Builder (lite)</div>
+      <div class="card-tags"><span class="tag">Custom GPT Tool</span><span class="tag">ROI Calculator Algorithm</span><span class="tag">$14M Pipeline</span><span class="tag">Content Strategy</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1-E_NAu9jFxgX9Oz62aHn0DGh79QD1xe_/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Built a custom GPT tool and ROI calculator algorithm. $14M pipeline content is a strong outcome metric. Shows initiative beyond pure content work.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">AI building is light: custom GPT tools are the entry-level of AI development. No automation pipelines or agent work. Mostly a content strategist.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hold. The GPT tool shows initiative, but this is not a builder profile. Hold for content-heavy scenarios.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="2" data-decision="hold">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff9f0a" stroke-dasharray="169.6" stroke-dashoffset="76.3"/></svg><div class="score-center"><div class="score-num">55</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Rishabh Gupta</span>
+        
+      </div>
+      <div class="card-exp">6 yrs · SEO + AEO/GEO Claims</div>
+      <div class="card-tags"><span class="tag">AEO/GEO</span><span class="tag">AI Automation Claims</span><span class="tag">HubSpot</span><span class="tag">Zoho</span><span class="tag">6 Yrs Experience</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill hold">HOLD</span>
+      <a href="https://drive.google.com/file/d/1TkT_DkWvZCpSbT-l4Iyy8KzCKjthb-Be/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">6 years of experience. AEO/GEO terminology used correctly. HubSpot + Zoho for CRM/automation.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">AI automation claims are entirely vague. No specific tools, no builds, no outcomes from AI work. This could be resume inflation.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Low priority hold. The AI claims need verification. If he cannot name specific tools he built with, pass.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="tier-section" data-section="3">
+  <div class="section-header">
+    <span class="section-title">Tier 3 · Weak Match</span>
+    <span class="section-badge" style="background:#ff3b3022;color:#ff3b30;border:1px solid #ff3b3044">12 candidates</span>
+  </div>
+  
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="84.8"/></svg><div class="score-center"><div class="score-num">50</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Praveen G</span>
+        
+      </div>
+      <div class="card-exp">24 yrs · Senior Marketer, Late AI Pivot</div>
+      <div class="card-tags"><span class="tag">Veo</span><span class="tag">Claude</span><span class="tag">Clay</span><span class="tag">PhantomBuster</span><span class="tag">Academic AI Builds</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1qdCxvxHLjlIyTv9lWwlSaTc58VhAbK3f/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Attempting an AI pivot at 24 years into career. Lists Veo, Claude, Clay, PhantomBuster — shows awareness.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Academic AI projects, not production deployments. 24 years of experience likely means high salary expectations and low adaptability to a fast-moving startup.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. Learning AI at this career stage is not the same as having built with it. Urgency and hunger are likely low.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="89.9"/></svg><div class="score-center"><div class="score-num">47</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Jayakumar M</span>
+        
+      </div>
+      <div class="card-exp">5 yrs · Product Marketing + Zapier</div>
+      <div class="card-tags"><span class="tag">Product Marketing</span><span class="tag">Zapier</span><span class="tag">Intercom</span><span class="tag">$1M+ ARR Influenced</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1NvFbdTqkh1TZanHaBGg0sNQn_RUGF9ea/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">5 years of solid product marketing. Zapier and Intercom usage. $1M+ ARR influenced is a reasonable outcome.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Zapier + Intercom is the most basic tier of automation. No AI agent building, no coding, no paid ads depth.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Tier 3. A traditional product marketer with light automation usage. Not the profile.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="93.3"/></svg><div class="score-center"><div class="score-num">45</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Swarnendu Mandal</span>
+        
+      </div>
+      <div class="card-exp">10 yrs · Head of Growth (Ola, Swiggy, hoichoi)</div>
+      <div class="card-tags"><span class="tag">IIT+IIM</span><span class="tag">Ola</span><span class="tag">Swiggy</span><span class="tag">hoichoi</span><span class="tag">Growth Leader</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1MlZtvvinEnowkx8dzpqbb-czC5Vt6-kB/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">Elite pedigree: IIT + IIM, Head of Growth at Ola and Swiggy. Strong strategic growth credentials.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Zero AI usage. Zero automation. No coding. The JD is explicit: daily AI tool usage is mandatory. Pedigree without AI is not relevant here.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hard pass. Impressive background for a traditional growth role. Wrong for this position.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="93.3"/></svg><div class="score-center"><div class="score-num">45</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Satyam Singh</span>
+        
+      </div>
+      <div class="card-exp">10 yrs · Email Marketing Specialist</div>
+      <div class="card-tags"><span class="tag">Email Marketing</span><span class="tag">Zapier</span><span class="tag">HTML+CSS</span><span class="tag">MySQL</span><span class="tag">Narrow Specialization</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1lyD-WccBh0KN6IdZjVSV5Pv7A42wCOML/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">10 years of experience. Zapier usage. HTML + CSS + MySQL shows some technical ability.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Narrowly specialized in email marketing. No AI agent building, no paid ads breadth, no automation systems beyond basic Zapier.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. A specialist, not a growth generalist. The role requires breadth this profile does not demonstrate.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="98.4"/></svg><div class="score-center"><div class="score-num">42</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Geetu Ahuja Sharma</span>
+        
+      </div>
+      <div class="card-exp">17 yrs · CMO with AI-First Claims</div>
+      <div class="card-tags"><span class="tag">17 Yrs CMO</span><span class="tag">AI-First Claims</span><span class="tag">Brand Strategy</span><span class="tag">Digital Marketing</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1WggY_HFeCovRbIggtRUcHt9A8ufD9QTw/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">17 years of senior marketing experience. Claims AI-first approach.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">AI claims without any specifics. No tools named, no builds cited, no outcomes from AI work. Senior CMO profile is wrong seniority for this hands-on role.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. AI without specifics is a red flag. This is likely an experienced marketer adding AI buzzwords.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="105.2"/></svg><div class="score-center"><div class="score-num">38</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Saumya Pandey</span>
+        
+      </div>
+      <div class="card-exp">11 yrs · Traditional Performance Marketing</div>
+      <div class="card-tags"><span class="tag">Amazon Ads</span><span class="tag">Google Ads</span><span class="tag">Zero AI Usage</span><span class="tag">Zero Automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1QiVtIdQQfmD2x9rrLBbFE1v0TrTlbujV/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">11 years of experience in Amazon and Google ads. Solid traditional performance marketing background.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Zero AI usage. Zero automation. Zero coding. The JD hard-rejects profiles without daily AI tool usage. This is the clearest reject in the pool.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Clear pass. Traditional marketing in 2024 without any AI/automation adoption is a dealbreaker.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="105.2"/></svg><div class="score-center"><div class="score-num">38</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Deepak Giri</span>
+        
+      </div>
+      <div class="card-exp">15 yrs · SEO + GEO/AEO Expert</div>
+      <div class="card-tags"><span class="tag">GEO</span><span class="tag">AEO</span><span class="tag">AI Tool Awareness</span><span class="tag">No Coding</span><span class="tag">No Automation Builds</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/14oc1DYaTwq_yAN-zFHp8MdWV_UMhvUun/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">15 years of experience. Genuine GEO/AEO expertise. Lists AI tools correctly.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Lists AI tools but has not built with them. No coding. No automation pipelines. SEO specialist with AI awareness is not an AI marketer.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. Awareness of AI tools is not the same as building with them. SEO-only profile.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="108.5"/></svg><div class="score-center"><div class="score-num">36</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Nilon Das</span>
+        
+      </div>
+      <div class="card-exp">13.5 yrs · Social Media + Claude Code Cert</div>
+      <div class="card-tags"><span class="tag">Social Media</span><span class="tag">Claude Code Certificate</span><span class="tag">Tool Consumer</span><span class="tag">Not a Builder</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1AnEK7Qaxd08bkkrSOD89vY4HVJs6UAC6/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">13.5 years of experience. Claude Code certificate shows awareness of current AI tools.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">A certificate is not a build. Social media specialist who has learned about AI tools but has not deployed them in any meaningful way.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. Tool consumer, not a tool builder. The Claude Code cert is entry-level.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="111.9"/></svg><div class="score-center"><div class="score-num">34</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Dr. Gagan Arora</span>
+        
+      </div>
+      <div class="card-exp">13 yrs · Brand Strategy + AI PGP Credential</div>
+      <div class="card-tags"><span class="tag">Brand Strategy</span><span class="tag">AI PGP Credential</span><span class="tag">Zero AI Builds</span><span class="tag">Credential Collector</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/14hox25UbdCu5R81f8mZ3ysBWqSKM9H2H/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">13 years of brand strategy experience. Has an AI PGP credential.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Zero AI builds despite having a credential. Brand strategy is not growth marketing. Credential collector profile.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. A brand strategist with an AI credential is not an AI marketer.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="113.6"/></svg><div class="score-center"><div class="score-num">33</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Anita Gupta PhD</span>
+        
+      </div>
+      <div class="card-exp">20 yrs · PhD, CMO, AI Trainer</div>
+      <div class="card-tags"><span class="tag">PhD</span><span class="tag">CMO</span><span class="tag">AI Trainer</span><span class="tag">Strategic Only</span><span class="tag">No Execution</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1mTdo-fzWPIVKZNXhgVj3vb-d5ocBRUfA/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">20 years of experience. PhD. CMO level. AI trainer background.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Entirely strategic profile. No execution. No builds. A 20-year CMO who teaches AI is not going to run paid ads and build automation workflows at a startup.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Hard pass. This role requires a doer, not a strategist or trainer.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="113.6"/></svg><div class="score-center"><div class="score-num">33</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Syed Mohammed Ali</span>
+        
+      </div>
+      <div class="card-exp">17 yrs · CMO, Revenue Growth Claims</div>
+      <div class="card-tags"><span class="tag">CMO</span><span class="tag">AED 200K to 9M Revenue</span><span class="tag">Claude AI API Cert</span><span class="tag">Vague AI Builds</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1GGthE6tHIUzUERJPKbASKBMEtKAuYS3E/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">17 years of experience. AED 200K to 9M revenue growth. Claude AI API certificate.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">AI builds are described vaguely with no specifics. The Claude AI API cert is entry-level. CMO seniority is mismatched for this role.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. Revenue claims may be real, but the AI work is not substantiated.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="3" data-decision="reject">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#ff3b30" stroke-dasharray="169.6" stroke-dashoffset="115.3"/></svg><div class="score-center"><div class="score-num">32</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Karthikeyan M</span>
+        
+      </div>
+      <div class="card-exp">8 yrs · SEO Specialist</div>
+      <div class="card-tags"><span class="tag">SEO</span><span class="tag">GEO</span><span class="tag">AEO</span><span class="tag">B.E CS</span><span class="tag">HTML+CSS Basics</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1WS_lUMztflVqzTmjwk2rVgQBsBt_qKrv/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">8 years of SEO work. GEO/AEO knowledge. B.E CS background with HTML/CSS basics.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">SEO only. No paid ads. No automation. No AI builds. HTML/CSS basics from a CS grad is the floor, not a feature.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Pass. SEO specialist. Wrong profile.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="tier-section" data-section="intern">
+  <div class="section-header">
+    <span class="section-title">Internship Candidates</span>
+    <span class="section-badge" style="background:#bf5af222;color:#bf5af2;border:1px solid #bf5af244">2 candidates</span>
+  </div>
+  
+<div class="candidate-card" data-tier="intern" data-decision="intern">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#bf5af2" stroke-dasharray="169.6" stroke-dashoffset="101.8"/></svg><div class="score-center"><div class="score-num">40</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Dinesh Chandru NS</span>
+        
+      </div>
+      <div class="card-exp">2 yrs · Junior AI Automation (B.Tech EEE)</div>
+      <div class="card-tags"><span class="tag">n8n</span><span class="tag">Lindy</span><span class="tag">Make.com</span><span class="tag">B.Tech EEE</span><span class="tag">High Potential</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill intern">INTERN</span>
+      <a href="https://drive.google.com/file/d/1S4Q1tz9ls5-mBIDtSmSQ8BD4DI54t0w1/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">2 years of experience with real n8n, Lindy, and Make.com usage. B.Tech EEE shows technical foundation. High potential junior who is already building automation workflows.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Too junior for the full role. Execution depth at scale is unproven. Needs mentorship.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Strong internship candidate. If budget allows, bring him in and develop him. He has the right instincts.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="candidate-card" data-tier="intern" data-decision="intern">
+  <div class="card-main">
+    <div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="fill" cx="32" cy="32" r="27" stroke="#bf5af2" stroke-dasharray="169.6" stroke-dashoffset="139.1"/></svg><div class="score-center"><div class="score-num">18</div><div class="score-denom">/100</div></div></div>
+    <div class="card-info">
+      <div class="card-name-row">
+        <span class="card-name">Dhruv Shah</span>
+        
+      </div>
+      <div class="card-exp">1 yr · Entry Level · BBA Digital Marketing</div>
+      <div class="card-tags"><span class="tag">Meta Ads</span><span class="tag">BBA Digital Marketing</span><span class="tag">Very Junior</span><span class="tag">Entry Level</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill intern">INTERN</span>
+      <a href="https://drive.google.com/file/d/1StJI_abDanEGqWrDF-3nuR6HHFAN-i-n/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+      <button class="expand-btn" onclick="toggleExpand(this)">Details &#9660;</button>
+    </div>
+  </div>
+  <div class="card-expander" style="display:none">
+    <div class="expand-grid">
+      <div class="expand-col">
+        <div class="expand-label">Strengths</div>
+        <div class="expand-text">1 year of experience. Meta Ads exposure. Young and may develop quickly.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Concerns</div>
+        <div class="expand-text">Meta Ads at support level is too junior for even an internship in a meaningful capacity. BBA + 1 year is entry level.</div>
+      </div>
+      <div class="expand-col">
+        <div class="expand-label">Hiring Note</div>
+        <div class="expand-text expand-note">Only consider if you need an ad-ops support resource. Not ready for independent contribution.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="tier-section" data-section="reject">
+  <div class="section-header">
+    <span class="section-title">Rejected — Hard Pass</span>
+    <span class="section-badge" style="background:#63636622;color:#636366;border:1px solid #63636644">9 candidates</span>
+  </div>
+  
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Nishi Sharma</div>
+      <div class="card-exp">8 yrs · SEO Only</div>
+      <div class="card-tags"><span class="tag tag-reject">No AI builds, no coding, no automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1DNP5GNO9pkP96pC_pdcjoqhLawr5PdeO/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Priyanka Sharma</div>
+      <div class="card-exp">8 yrs · Performance Marketing</div>
+      <div class="card-tags"><span class="tag tag-reject">Basic AI tool usage, no coding, no automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1brYZ0peaebsZd4ZUHauqbuu5y6wHL90J/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Ankit Nair</div>
+      <div class="card-exp">4 yrs · B2B Marketing (Dubai)</div>
+      <div class="card-tags"><span class="tag tag-reject">HubSpot automation only, no AI agent building</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1MTM8MIVg1MVI66P4keajCVWOwXnwfBHz/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Jagdish Sajnani</div>
+      <div class="card-exp">SEO/Content Specialist</div>
+      <div class="card-tags"><span class="tag tag-reject">Zapier/Clay listed, no actual builds shown</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/12I64VUSQN133cwqejEj7Dw27Mqz_NQ2S/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Ali Absar</div>
+      <div class="card-exp">4 yrs · Content Strategy</div>
+      <div class="card-tags"><span class="tag tag-reject">Basic ChatGPT/Midjourney usage, no automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1h6yz2KukdhLawDkWZJNKAvGDbCYo9C-v/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Lavakumar BR</div>
+      <div class="card-exp">8 yrs · Marketo/Salesforce Ops</div>
+      <div class="card-tags"><span class="tag tag-reject">B2B ops specialist, not a growth marketer</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1Hu9PpA39givA2RmBJRiWZqQCDGdYLNoy/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Pranav Panicker</div>
+      <div class="card-exp">5 yrs · Creative Director</div>
+      <div class="card-tags"><span class="tag tag-reject">No coding, no AI builds, no automation</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1VMy5zdvB3Yja8ia5t7DeZC3Lu4ArFnG8/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Shivam Verma</div>
+      <div class="card-exp">Mixed Profile</div>
+      <div class="card-tags"><span class="tag tag-reject">Old Java/PHP coding, no AI builds, scattered experience</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1hr2kmH82hj8_7uydb0WK0Zev8XmAF38p/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+<div class="candidate-card reject-card" data-tier="reject" data-decision="reject">
+  <div class="card-main">
+    <div class="reject-x">&#10007;</div>
+    <div class="card-info">
+      <div class="card-name">Sanjana Singh</div>
+      <div class="card-exp">Student · Web3/Community</div>
+      <div class="card-tags"><span class="tag tag-reject">No automation, no coding, no relevant experience</span></div>
+    </div>
+    <div class="card-actions">
+      <span class="next-step-pill reject">REJECT</span>
+      <a href="https://drive.google.com/file/d/1_ie1kdRsVLs0RURzNhbNJta10PZKBbPi/view" target="_blank" class="resume-btn">View Resume &#8599;</a>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+
+<script>
+function toggleExpand(btn) {
+  var card = btn.closest('.candidate-card');
+  var exp = card.querySelector('.card-expander');
+  if (exp.style.display === 'none') {
+    exp.style.display = 'block';
+    btn.textContent = 'Details ▲';
+  } else {
+    exp.style.display = 'none';
+    btn.textContent = 'Details ▼';
+  }
+}
+
+function filterAll(btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.querySelectorAll('.tier-section').forEach(function(s){s.style.display=''});
+}
+
+function filterSection(id, btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.querySelectorAll('.tier-section').forEach(function(s){
+    s.style.display = (s.dataset.section === id) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
